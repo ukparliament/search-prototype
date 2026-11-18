@@ -3,13 +3,13 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby file: '.ruby-version'
 
-gem "rails", "8.1.3.1"
+gem "rails", "8.1.4.1"
 gem 'bundler-audit'
 gem 'cgi'
 gem 'fiddle'
 gem "pg"
 gem "propshaft"
-gem "library_design", github: "ukparliament/design-assets", glob: 'library_design/*.gemspec', tag: "0.6.10"
+gem "library_design", github: "ukparliament/design-assets", glob: 'library_design/*.gemspec', tag: "0.6.14"
 gem "importmap-rails"
 gem "haml"
 gem 'rack-attack'
@@ -37,4 +37,5 @@ group :test do
   gem "selenium-webdriver"
   gem 'simplecov'
   gem 'rails-controller-testing'
+  gem 'rss'
 end
