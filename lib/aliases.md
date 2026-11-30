@@ -455,8 +455,6 @@ Search for statutory instruments and parliamentary papers by procedure.
 > 
 > [resolutionprocedure:"Not for Appendix"](/search?query=resolutionprocedure%3A%22Not%20for%20Appendix%22)
 > 
-> [resolutionprocedure:"Regulatory Reform"](/search?query=resolutionprocedure%3A%22Regulatory%20Reform%22)
-> 
 > [resolutionprocedure:"Special"](/search?query=resolutionprocedure%3A%22Special%22)
 
 ## section
