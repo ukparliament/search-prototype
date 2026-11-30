@@ -3,7 +3,7 @@ class HelpController < ApplicationController
   layout 'help'
 
   def index
-    @page_title = 'Search basics'
+    @page_title = 'Query syntax'
     @description = 'Useful information for using the Search application.'
     @crumb << { label: @page_title, url: nil }
 
