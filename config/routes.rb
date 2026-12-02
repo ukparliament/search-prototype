@@ -17,6 +17,7 @@ Rails.application.routes.draw do
 
   # Help pages
   get 'help' => 'help#index', as: :help
+  get 'help/query-syntax' => 'help#query_syntax', as: :query_syntax
   get 'help/aliases' => 'help#aliases', as: :aliases
 
   # Error routing enabled
