@@ -3,8 +3,15 @@ class HelpController < ApplicationController
   layout 'help'
 
   def index
+    @page_title = 'Help'
+    @description = 'Useful information for using Parliamentary Search.'
+    @crumb << { label: @page_title, url: nil }
+  end
+
+  def query_syntax
     @page_title = 'Query syntax'
-    @description = 'Useful information for using the Search application.'
+    @description = 'Help with constructing queries for Parliamentary Search.'
+    @crumb << { label: 'Help', url: help_url }
     @crumb << { label: @page_title, url: nil }
 
     @markdown_content = MarkdownDocument.new('lib/help.md')
@@ -14,7 +21,8 @@ class HelpController < ApplicationController
 
   def aliases
     @page_title = 'Using aliases'
-    @description = 'Using search aliases.'
+    @description = 'Help using search aliases in Parliamentary Search.'
+    @crumb << { label: 'Help', url: help_url }
     @crumb << { label: @page_title, url: nil }
 
     @markdown_content = MarkdownDocument.new('lib/aliases.md')
