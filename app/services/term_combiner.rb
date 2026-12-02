@@ -38,7 +38,7 @@ class TermCombiner
         # term is actually an operator, so just add it to the string without doing anything else to it
         # this outcome can stack, e.g. 'term AND NOT term'
 
-        if previous_term_is_opening_bracket || previous_term_is_modifier
+        if previous_term_is_opening_bracket
           # don't add a space if previous term was opening bracket or a +/- symbol
           output_string += "#{term}"
         else
