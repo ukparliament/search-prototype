@@ -12,8 +12,15 @@ class MarkdownDocument
     File.read(Rails.root.join(document_path))
   end
 
+  ##
+  # Generate HTML from markdown file using Commonmarker
+  # Note that from v3 Commonmarker no longer generates headings by default & must be enabled here
   def html
-    Commonmarker.to_html(markdown_file).html_safe
+    Commonmarker.to_html(
+      markdown_file, options: {
+      extension: { header_ids: "" }
+    }
+    ).html_safe
   end
 
   private
