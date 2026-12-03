@@ -13,11 +13,11 @@
   <div class="inner-content container">
     <div class="row">
       <% if content_for(:sidebar) %>
-        <div class="col-lg-2">
+        <div class="col-lg-2 col-12">
           <%= yield :sidebar %>
         </div>
       <% end %>
-      <div class="col-lg-7">
+      <div class="col-7">
         <%#= render 'library_design/debug/debug' %>
         <% if content_for?(:heading) %>
           <h1 class="reading-width">
@@ -27,7 +27,7 @@
         <%= yield %>
       </div>
       <% if content_for(:table_of_contents) %>
-        <div class="col-lg-3">
+        <div class="col-lg-3 col-5">
           <%= yield :table_of_contents %>
         </div>
       <% end %>

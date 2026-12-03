@@ -87,7 +87,9 @@ p {
     color: #495057;
     line-height: 2;
 
-    p { margin-bottom: 0; }
+    p {
+        margin-bottom: 0;
+    }
 }
 
 .font-size-epsilon {
@@ -105,4 +107,27 @@ p {
     align-self: start;
     max-height: calc(100vh - 3rem);
     overflow-y: auto;
+}
+
+/* Override design system container padding, with the exception of the header and nav below the smallest breakpoint */
+.container {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (max-width: 575px) {
+    header .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .context-nav .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    body {
+        overflow-x: scroll;
+        min-width: 650px;
+    }
 }
