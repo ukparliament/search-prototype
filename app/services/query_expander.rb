@@ -172,7 +172,7 @@ class QueryExpander
     # restructure tokens to include field name before each search term
     sub_query_components = tokens.map do |token|
       case token.first
-      when :operator, :parenthesis
+      when :boolean_operator, :modifier_operator, :parenthesis
         # return unchanged
         token.last
       when :unquoted_phrase

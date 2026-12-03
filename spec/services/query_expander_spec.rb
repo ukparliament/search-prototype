@@ -99,7 +99,7 @@ RSpec.describe 'QueryExpander' do
 
         # A second tokenisation is requested to deconstruct the query, then used to produce a secondary query with a different structure
         expect(sub_query_tokeniser_test_class).to receive(:new).with("cats OR (dogs AND horses)")
-        expect(sub_query_tokeniser_test_instance).to receive(:tokenise).and_return([[:unquoted_phrase, "cats"], [:operator, "OR"], [:parenthesis, "("], [:unquoted_phrase, "dogs"], [:operator, "AND"], [:unquoted_phrase, "horses"], [:parenthesis, ")"]])
+        expect(sub_query_tokeniser_test_instance).to receive(:tokenise).and_return([[:unquoted_phrase, "cats"], [:boolean_operator, "OR"], [:parenthesis, "("], [:unquoted_phrase, "dogs"], [:boolean_operator, "AND"], [:unquoted_phrase, "horses"], [:parenthesis, ")"]])
 
         # Set up a second query expander and run through as though the user had submitted the restructured query
         expect(sub_query_expander_test_class).to receive(:new).with(secondary_query)
