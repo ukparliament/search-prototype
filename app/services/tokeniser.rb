@@ -18,16 +18,17 @@ class Tokeniser
   # Bucket 4: Wildcards (*) for retrieval of all records
   # Bucket 5: http://.... or similar
   # Bucket 6: uri:http://... or similar
-  # Bucket 7: field_name:"term"
-  # Bucket 8: field_name:'term'
-  # Bucket 9: field_name:[phrase in square brackets]
-  # Bucket 10: field_name:*
-  # Bucket 11: field_name:term
-  # Bucket 12: [phrase in square brackets]
-  # Bucket 13: "double-quoted phrase"
-  # Bucket 14: 'single-quoted phrase'
-  # Bucket 15: term
-  TOKEN_REGEX = /([()])|(AND|OR)|(NOT|-|\+)|(\*:\*)|([a-z]+:\/\/\S+)|(uri:[a-z]+:\/\/\S+)|(\w+:"(?:[^"]+)")|(\w+:'(?:[^']+)')|(\w+:\[(?:[^\]]+)\])|(\w+:\*)|(\w+:\S+)|(\[(?:[^\]]+)\])|"([^"]+)"|'([^']+)'|([^\s()\[\]{}:"^~!]+)/
+  # Bucket 7: field_name:(multiple values in brackets)
+  # Bucket 8: field_name:"term"
+  # Bucket 9: field_name:'term'
+  # Bucket 10: field_name:[phrase in square brackets]
+  # Bucket 11: field_name:*
+  # Bucket 12: field_name:term
+  # Bucket 13: [phrase in square brackets]
+  # Bucket 14: "double-quoted phrase"
+  # Bucket 15: 'single-quoted phrase'
+  # Bucket 16: term
+  TOKEN_REGEX = /([()])|(AND|OR)|(NOT|-|\+)|(\*:\*)|([a-z]+:\/\/\S+)|(uri:[a-z]+:\/\/\S+)|(\w+:\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))|(\w+:"(?:[^"]+)")|(\w+:'(?:[^']+)')|(\w+:\[(?:[^\]]+)\])|(\w+:\*(?!..))|(\w+:\S+)|(\[(?:[^\]]+)\])|"([^"]+)"|'([^']+)'|([^\s()\[\]{}:"^~!]+)/
 
   ##
   # Terms operates on the provided query string, returning an array of separate string 'terms' for tokenisation:
@@ -50,7 +51,7 @@ class Tokeniser
     tokens = []
 
     terms.each do |term|
-      puts "Processing scan fragment: #{term}" if Rails.env.development? || Rails.env.test?
+      # puts "Processing scan fragment: #{term}" if Rails.env.development? || Rails.env.test?
 
       term.each_with_index do |matched_term, i|
         next if matched_term.nil?
@@ -68,19 +69,21 @@ class Tokeniser
           tokens << [:url, matched_term]
         when 5
           tokens << [:uri_field, matched_term]
-        when 6, 7
+        when 6
+          tokens << [:specified_field_multiple_values, matched_term]
+        when 7, 8
           tokens << [:specified_field_with_quoted_phrase, matched_term]
-        when 8
-          tokens << [:specified_field_no_expansion, matched_term]
         when 9
-          tokens << [:specified_field_wildcard, matched_term]
+          tokens << [:specified_field_no_expansion, matched_term]
         when 10
-          tokens << [:specified_field, matched_term]
+          tokens << [:specified_field_wildcard, matched_term]
         when 11
+          tokens << [:specified_field, matched_term]
+        when 12
           tokens << [:no_expansion, matched_term]
-        when 12, 13
+        when 13, 14
           tokens << [:quoted_phrase, matched_term]
-        when 14
+        when 15
           tokens << [:unquoted_word, matched_term]
         else
           puts "Term not matched by tokeniser: #{matched_term}" if Rails.env.development? || Rails.env.test?

@@ -1,0 +1,27 @@
+<% content_for(:heading) do %>
+  <%= @page_title %>
+<% end %>
+
+<% content_for(:robot_meta_tags) do %>
+  <%= render '/shared/content_page_robots_tag' %>
+<% end %>
+
+
+<div class="card-list">
+  <a href="<%= query_syntax_url %>" class="card">
+    <div class="card-inner">
+      <div class="content">
+        <div class="primary-info">Query syntax</div>
+        <div class="secondary-info">Help with constructing queries for Parliamentary Search.</div>
+      </div>
+    </div>
+  </a>
+  <a href="<%= aliases_url %>" class="card">
+    <div class="card-inner">
+      <div class="content">
+        <div class="primary-info">Using aliases</div>
+        <div class="secondary-info">Help using search aliases in Parliamentary Search.</div>
+      </div>
+    </div>
+  </a>
+</div>
