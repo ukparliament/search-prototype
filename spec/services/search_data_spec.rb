@@ -241,7 +241,7 @@ RSpec.describe SearchData, type: :model do
 
   describe 'filter_groups' do
     context 'where facets is empty' do
-      let(:search_data) { SearchData.new(nil) }
+      let(:search_data) { SearchData.new(search: nil, hierarchy_builder: hierarchy_builder_class, solr_query: solr_query_class) }
 
       it 'returns an empty hash' do
         expect(search_data.filter_groups).to eq({})
