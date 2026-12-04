@@ -18,7 +18,7 @@ RSpec.describe 'Search', type: :request do
     let!(:test_api_client_class) { class_double(ApiClient::Post, new: test_api_client_instance) }
     let!(:test_api_client_instance) { instance_double(ApiClient::Post, response: 'test api response') }
     let!(:example_object) { Edm.new({ [92424, "Personal statements"] => [{ "typeId" => "1", "qty" => "1", "name" => "Broader Term", "abbr" => "BT", "fields" => [{ "field" => { "name" => "Oral statements", "id" => "350073", "zid" => "52566919", "class" => "CTP", "freq" => "0", "facets" => [{ "id" => "346696", "name" => "Content type" }] } }] }] }) }
-    let!(:search_data_instance) { instance_double(SearchData, search: initial_search_data, hierarchy_builder: hierarchy_builder_instance, solr_query: solr_query_lookup_instance, object_data: secondary_query_response, facet_ses_ids: [], filter_count: 0, facets: [], query: 'test query') }
+    let!(:search_data_instance) { instance_double(SearchData, search: initial_search_data, hierarchy_builder: hierarchy_builder_instance, solr_query: solr_query_lookup_instance, object_data: secondary_query_response, facet_ses_ids: [], filter_count: 0, facets: [], query: 'test query', filter_groups: {}) }
     let!(:hierarchy_builder_instance) { instance_double(HierarchyBuilder, data: 'hierarchy_data_response', formatted_ses_data: { '12345' => 'name' }) }
 
     before do
@@ -55,8 +55,8 @@ RSpec.describe 'Search', type: :request do
         expect(search_data_instance).to receive(:query_time)
         expect(search_data_instance).to receive(:query_as_submitted)
         expect(search_data_instance).to receive(:filter).exactly(6).times
+        expect(search_data_instance).to receive(:filter_groups)
         expect(search_data_instance).to receive(:filter_count)
-        expect(search_data_instance).to receive(:facets)
         expect(search_data_instance).to receive(:facet_ses_ids)
         expect(search_data_instance).to receive(:expanded_types)
         expect(search_data_instance).to receive(:expanded_types_string).exactly(6).times
@@ -99,8 +99,8 @@ RSpec.describe 'Search', type: :request do
         expect(search_data_instance).to receive(:query_time)
         expect(search_data_instance).to receive(:query_as_submitted)
         expect(search_data_instance).to receive(:filter).exactly(6).times
+        expect(search_data_instance).to receive(:filter_groups)
         expect(search_data_instance).to receive(:filter_count)
-        expect(search_data_instance).to receive(:facets)
         expect(search_data_instance).to receive(:facet_ses_ids)
         expect(search_data_instance).to receive(:expanded_types)
         expect(search_data_instance).to receive(:expanded_types_string).exactly(6).times
@@ -200,8 +200,8 @@ RSpec.describe 'Search', type: :request do
         expect(search_data_instance).to receive(:query_time)
         expect(search_data_instance).to receive(:query_as_submitted)
         expect(search_data_instance).to receive(:filter).exactly(6).times
+        expect(search_data_instance).to receive(:filter_groups)
         expect(search_data_instance).to receive(:filter_count)
-        expect(search_data_instance).to receive(:facets)
         expect(search_data_instance).to receive(:facet_ses_ids)
         expect(search_data_instance).to receive(:expanded_types)
         expect(search_data_instance).to receive(:expanded_types_string).exactly(6).times

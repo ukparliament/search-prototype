@@ -7,7 +7,7 @@ class SolrQuery::Search < SolrQuery
 
   FACETS = ['type_sesrollup', 'legislature_ses', 'date_year', 'date_month', 'session_s', 'department_ses',
             'member_ses', 'primaryMember_ses', 'answeringMember_ses', 'legislativeStage_ses',
-            'legislationTitle_ses', 'publisher_ses', 'subject_ses'].freeze
+            'legislationTitle_ses', 'legislationTitle_s' 'publisher_ses', 'subject_ses', 'subject_s'].freeze
 
   def initialize(query: nil, page: nil, results_per_page: nil, filter: {}, sort_by: nil,
                  expanded_types: nil, show_detailed: nil, query_expander: QueryExpander,
@@ -89,6 +89,9 @@ class SolrQuery::Search < SolrQuery
     'date_dt desc'
   end
 
+  ##
+  # Returns the fields listed by SolrSearch.facet_fields in JSON format as required by the JSON facet,
+  # see: https://solr.apache.org/guide/solr/9_2/query-guide/json-facet-api.html
   def facet_hash
     # hash with keys as names of facets
 
