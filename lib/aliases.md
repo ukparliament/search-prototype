@@ -16,6 +16,8 @@ This query could also be written as:
 
 > [type:"research briefings" (title:"election timetables" OR title:"election results")](/search?query=type%3A%22research%20briefings%22%20%28title%3A%22election%20timetables%22%20OR%20title%3A%22election%20results%22%29)
 
+## answeredby
+
 Search for members, departments or arm's length bodies answering oral or written questions, or responding to debates.
 
 > [answeredby:"Home Office"](/search?query=answeredby%3A%22Home%20Office%22)
@@ -440,6 +442,8 @@ Search for questions, contributions and early day motions where a member has dec
 ## resolutionprocedure
 
 Search for statutory instruments and parliamentary papers by procedure.
+
+These query values are case-sensitive.
 
 > [resolutionprocedure:Affirmative](/search?query=resolutionprocedure%3AAffirmative)
 >
