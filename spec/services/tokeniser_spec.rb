@@ -14,7 +14,7 @@ RSpec.describe 'Tokeniser' do
     let!(:position_four_token) { QueryToken.new(type: :https_scheme, value: 'four') }
     let!(:position_five_token) { QueryToken.new(type: :http_scheme, value: 'five') }
     let!(:position_six_token) { QueryToken.new(type: :wildcard, value: 'six') }
-    let!(:position_seven_token) { QueryToken.new(type: :colon, value: 'seven') }
+    let!(:position_seven_token) { QueryToken.new(type: :field_separator, value: 'seven') }
     let!(:position_eight_token) { QueryToken.new(type: :opening_bracket, value: 'eight') }
     let!(:position_nine_token) { QueryToken.new(type: :closing_bracket, value: 'nine') }
     let!(:position_ten_token) { QueryToken.new(type: :double_quote, value: 'ten') }
@@ -28,6 +28,7 @@ RSpec.describe 'Tokeniser' do
         allow(tokeniser).to receive(:terms).and_return(terms)
       end
 
+      # TODO: fix this - I changed the name of a token and now it's broken
       it 'returns the token associated with each term position' do
         expect(tokeniser.tokenise).to eq([
                                            position_zero_token,

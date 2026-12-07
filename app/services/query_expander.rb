@@ -5,14 +5,14 @@
 #
 # - Accepts a search query which is passed on to the tokeniser.
 #
-# - The returned tokens are then processed iteratively:
+# - The returned query_components are then processed iteratively:
 #   - Expanded terms are obtained through the ses_query class.
 #   - Expanded fields are obtained through the field_expander class.
 #   - The above information is passed to the term_expander class to obtain an expanded query string for the term
-#     represented by the token.
-#   - The token is added to a processed_tokens array.
+#     represented by the query_component.
+#   - The query_component is added to an expanded_query array.
 #
-# - Finally, the processed tokens array is passed to the term_combiner class to combine all terms into a fully
+# - Finally, the expanded_query array is passed to the term_combiner class to combine all terms into a fully
 # assembled expanded query string, which is then returned.
 
 class QueryExpander
@@ -44,52 +44,55 @@ class QueryExpander
   def expand_query
     unprocessed_tokens = tokeniser.new(search_query).tokenise
 
-    # TODO: temp removed validation from the loop so we can keep on top of everything else via passing tests
-    # validation_results = query_validator.new(unprocessed_tokens).validate
+    # ---
+    # The unprocessed tokens are passed to the query validator which interprets them as a series of discrete
+    # query components. TODO: This class will return any validation errors found during this process.
+    # ---
+    validation_results = query_validator.new(unprocessed_tokens).process
 
-    tokens = query_pre_processor.new(unprocessed_tokens).process
+    query_components = query_pre_processor.new(validation_results).process
 
-    processed_tokens = []
+    expanded_query = []
 
-    puts "Tokens: #{tokens}" if Rails.env.development? || Rails.env.test?
+    puts "query_components: #{query_components}" if Rails.env.development? || Rails.env.test?
 
-    tokens.each do |token|
-      puts "Processing token: #{token.type}: #{token.value}" if Rails.env.development? || Rails.env.test?
+    query_components.each do |query_component|
+      puts "Processing query_component: #{query_component.type}: #{query_component.value}" if Rails.env.development? || Rails.env.test?
 
-      if [:opening_parenthesis, :closing_parenthesis, :opening_bracket, :closing_bracket].include?(token.type)
-        processed_tokens << process_parenthesis_token(token.value)
-      elsif token.type == :boolean_operator
-        processed_tokens << process_operator_token(token.value)
-      elsif token.type == :modifier_operator
-        processed_tokens << process_operator_token(token.value)
-      elsif token.type == :all_records
-        processed_tokens << process_all_records_token(token.value)
-      elsif token.type == :url
-        processed_tokens << process_url_token(token.value)
-      elsif token.type == :uri_field
-        processed_tokens << process_uri_field_token(token.value)
-      elsif token.type == :specified_field_with_quoted_phrase
-        processed_tokens << process_specified_field_with_quoted_phrase_token(token.value)
-      elsif token.type == :specified_field_no_expansion
-        processed_tokens << process_specified_field_no_expansion_token(token.value)
-      elsif token.type == :specified_field_wildcard
-        processed_tokens << process_specified_field_wildcard_token(token.value)
-      elsif token.type == :specified_field
-        processed_tokens << process_specified_field_token(token.value)
-      elsif token.type == :quoted_phrase
-        processed_tokens << process_quoted_phrase_token(token.value)
-      elsif token.type == :no_expansion
-        processed_tokens << process_no_expansion_token(token.value)
-      elsif token.type == :unquoted_phrase
-        processed_tokens << process_unquoted_phrase_token(token.value)
+      if [:opening_parenthesis, :closing_parenthesis, :opening_bracket, :closing_bracket].include?(query_component.type)
+        expanded_query << process_parenthesis_token(query_component.value)
+      elsif query_component.type == :boolean_operator
+        expanded_query << process_operator_token(query_component.value)
+      elsif query_component.type == :modifier_operator
+        expanded_query << process_operator_token(query_component.value)
+      elsif query_component.type == :all_records
+        expanded_query << process_all_records_token(query_component.value)
+      elsif query_component.type == :url
+        expanded_query << process_url_token(query_component.value)
+      elsif query_component.type == :uri_field
+        expanded_query << process_uri_field_token(query_component.value)
+      elsif query_component.type == :specified_field_with_quoted_phrase
+        expanded_query << process_specified_field_with_quoted_phrase_token(query_component.value)
+      elsif query_component.type == :specified_field_no_expansion
+        expanded_query << process_specified_field_no_expansion_token(query_component.value)
+      elsif query_component.type == :specified_field_wildcard
+        expanded_query << process_specified_field_wildcard_token(query_component.value)
+      elsif query_component.type == :specified_field
+        expanded_query << process_specified_field_token(query_component.value)
+      elsif query_component.type == :quoted_phrase
+        expanded_query << process_quoted_phrase_token(query_component.value)
+      elsif query_component.type == :no_expansion
+        expanded_query << process_no_expansion_token(query_component.value)
+      elsif query_component.type == :unquoted_phrase
+        expanded_query << process_unquoted_phrase_token(query_component.value)
       else
-        raise "Unmatched token type: #{token.type} for #{token.value}"
+        raise "Unmatched query_component type: #{query_component.type} for #{query_component.value}"
       end
-      puts "Processed tokens: #{processed_tokens}" if Rails.env.development? || Rails.env.test?
+      puts "Expanded query: #{expanded_query}" if Rails.env.development? || Rails.env.test?
     end
 
-    puts "Final Processed tokens: #{processed_tokens}" if Rails.env.development? || Rails.env.test?
-    term_combiner.new(processed_tokens).combine_terms
+    puts "Final Expanded query: #{expanded_query}" if Rails.env.development? || Rails.env.test?
+    term_combiner.new(expanded_query).combine_terms
   end
 
   private
@@ -106,7 +109,7 @@ class QueryExpander
   end
 
   def process_quoted_phrase_token(value)
-    puts "Processing quoted phrase token: #{value}" if Rails.env.development? || Rails.env.test?
+    puts "Processing quoted phrase query_component: #{value}" if Rails.env.development? || Rails.env.test?
 
     expanded_fields = field_expander.new("none").expand_fields
     ses_data = ses_query.new({ value: value }, exact_match: true).data

@@ -70,7 +70,7 @@ class Tokeniser
         when 6
           tokens << QueryToken.new(type: :wildcard, value: matched_term)
         when 7
-          tokens << QueryToken.new(type: :colon, value: matched_term)
+          tokens << QueryToken.new(type: :field_separator, value: matched_term)
         when 8
           tokens << QueryToken.new(type: :opening_bracket, value: matched_term)
         when 9
