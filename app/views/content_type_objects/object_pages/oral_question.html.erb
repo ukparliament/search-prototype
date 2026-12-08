@@ -6,10 +6,16 @@
 <% end %>
 
 <%= render object.prelim_template, object: object %>
-<h1 class="reading-width">
+<div class="reading-width">
   <hr/>
-  <%= format_object_title(object.object_title, @ses_data) %>
-</h1>
+  <h1>
+    <%= format_object_title(object.object_title, @ses_data) %>
+  </h1>
+  <% if object.answered? || object.corrected? %>
+    <%= render 'content_type_objects/fragments/subtype_link', object: object %>
+  <% end %>
+  <hr/>
+</div>
 
 <dl class="reading-width">
   <%= render 'content_type_objects/fragments/question', object: object %>
@@ -41,9 +47,6 @@
     <%= render 'content_type_objects/fragments/pills', pills_heading: 'Subjects', pills: object.subjects %>
     <%= render 'content_type_objects/fragments/legislation', legislation: object.legislation %>
     <%= render 'content_type_objects/fragments/contains_statistics', contains_statistics: object.contains_statistics %>
-    <% if object.answered? || object.corrected? %>
-      <%= render 'content_type_objects/fragments/subtype_link', object: object %>
-    <% end %>
   </dl>
 </section>
 
