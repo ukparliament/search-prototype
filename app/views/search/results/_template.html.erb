@@ -7,7 +7,7 @@
     <%= strip_tags(controller.render_to_string(partial: object.prelim_template, locals: { object: object })).squish %>
   </p>
 
-  <div class="d-flex flex-wrap text-secondary small">
+  <div class="text-secondary small">
     <% unless object.standard_date.blank? %>
       <span class="significant-date mr-2">
         <%= format_date_without_day(object.standard_date) %>
