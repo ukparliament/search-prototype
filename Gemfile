@@ -22,6 +22,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 gem "puma"
 gem "appsignal"
+gem "barnes"
 
 group :development, :test do
   gem 'rspec-rails'
