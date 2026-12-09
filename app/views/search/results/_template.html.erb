@@ -6,7 +6,9 @@
   <% if object.search_result_content.blank? %>
     <%= strip_tags(controller.render_to_string(partial: object.prelim_template, locals: { object: object })).squish %>
   <% else %>
-    <%= raw format_html(object.search_result_content[:value], false) %>
+    <div class="search-result-content">
+      <%= raw format_html(object.search_result_content[:value], false) %>
+    </div>
   <% end %>
 
   <div class="text-secondary small">
