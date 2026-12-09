@@ -1,15 +1,13 @@
-<div class="result-item pb-3">
+<div class="result-item pb-4">
   <h3 class="h5">
     <%= link_to(format_object_title(object.object_title, @ses_data), object_show_url(object: object.object_uri[:value])) %>
   </h3>
 
-  <p class="mb-2">
-    <% if object.content %>
-      <%= render 'search/results/item_details/petition_text', petition_text: object.content, full_text: false %>
-    <% else %>
-      <%= strip_tags(controller.render_to_string(partial: object.prelim_template, locals: { object: object })).squish %>
-    <% end %>
-  </p>
+  <% if object.search_result_content.blank? %>
+    <%= strip_tags(controller.render_to_string(partial: object.prelim_template, locals: { object: object })).squish %>
+  <% else %>
+    <%= raw format_html(object.search_result_content[:value], false) %>
+  <% end %>
 
   <div class="text-secondary small">
     <% unless object.standard_date.blank? %>

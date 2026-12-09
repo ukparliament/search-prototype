@@ -35,6 +35,10 @@ class ParliamentaryProceeding < Proceeding
     ]
   end
 
+  def search_result_content
+    get_as_html_from('abstract_t')
+  end
+
   def object_name
     subtypes_or_type
   end

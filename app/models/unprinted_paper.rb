@@ -40,4 +40,8 @@ class UnprintedPaper < ParliamentaryPaperLaid
     withdrawn_b
     ]
   end
+
+  def search_result_content
+    get_as_html_from('abstract_t')
+  end
 end

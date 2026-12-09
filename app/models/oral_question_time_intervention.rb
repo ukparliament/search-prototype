@@ -28,4 +28,8 @@ class OralQuestionTimeIntervention < Question
     uri
     ]
   end
+
+  def search_result_content
+    get_first_as_html_from('contributionText_t')
+  end
 end

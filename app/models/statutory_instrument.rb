@@ -35,6 +35,10 @@ class StatutoryInstrument < Paper
     ]
   end
 
+  def search_result_content
+    get_as_html_from('abstract_t')
+  end
+
   def object_name
     # differs from subtype_or_type as there can be multiple subtypes for SIs
 

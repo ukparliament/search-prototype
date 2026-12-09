@@ -56,6 +56,10 @@ class ContentTypeObject
     end
   end
 
+  def search_result_content
+    nil
+  end
+
   def page_title
     content_type_object_data['title_t']
   end

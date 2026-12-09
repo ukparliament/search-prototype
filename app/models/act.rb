@@ -18,6 +18,10 @@ class Act < ContentTypeObject
     get_first_id_from('isVersionOf_t')
   end
 
+  def search_result_content
+    get_first_from('longTitle_t')
+  end
+
   def long_title
     get_first_from('longTitle_t')
   end

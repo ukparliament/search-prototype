@@ -94,4 +94,12 @@
     .pagination {
         margin-top: 16px;
     }
+
+    .result-item p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        margin-bottom: 8px;
+    }
 }
