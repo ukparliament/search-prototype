@@ -11,11 +11,11 @@
   <h1>
     <%= format_object_title(object.object_title, @ses_data) %>
   </h1>
-  <hr/>
 </div>
 
 <% unless object.correction_text.blank? %>
   <div class="reading-width external-html">
+    <hr/>
     <%= raw format_html(object.correction_text[:value], false) %>
   </div>
 <% end %>

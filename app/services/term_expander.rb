@@ -305,7 +305,7 @@ class TermExpander
 
         # if the search word isn't included, add it back into the query
 
-        unless all_expanded_terms.include?(search_word.downcase.delete_prefix('"').delete_suffix('"'))
+        unless all_expanded_terms.include?(search_word.downcase.delete_prefix('"').delete_prefix("'").delete_suffix('"').delete_suffix("'"))
           puts "Not represented! Adding." if Rails.env.development? || Rails.env.test?
           expanded_terms << [search_word.to_sym, ["#{search_word}"]]
         end

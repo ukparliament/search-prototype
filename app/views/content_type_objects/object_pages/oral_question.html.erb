@@ -14,12 +14,14 @@
   <% if object.answered? || object.corrected? %>
     <%= render 'content_type_objects/fragments/subtype_link', object: object %>
   <% end %>
-  <hr/>
 </div>
 
-<dl class="reading-width">
-  <%= render 'content_type_objects/fragments/question', object: object %>
-</dl>
+<div class="reading-width">
+  <hr/>
+  <dl>
+    <%= render 'content_type_objects/fragments/question', object: object %>
+  </dl>
+</div>
 
 <section class="reading-width">
   <% unless object.answer_item_link.blank? %>

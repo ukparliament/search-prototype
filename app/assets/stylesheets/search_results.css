@@ -90,4 +90,8 @@
         font-size: small;
         line-height: normal;
     }
+
+    .pagination {
+        margin-top: 16px;
+    }
 }

@@ -4,7 +4,11 @@
   </h3>
 
   <p class="mb-2">
-    <%= strip_tags(controller.render_to_string(partial: object.prelim_template, locals: { object: object })).squish %>
+    <% if object.content %>
+      <%= render 'search/results/item_details/petition_text', petition_text: object.content, full_text: false %>
+    <% else %>
+      <%= strip_tags(controller.render_to_string(partial: object.prelim_template, locals: { object: object })).squish %>
+    <% end %>
   </p>
 
   <div class="text-secondary small">

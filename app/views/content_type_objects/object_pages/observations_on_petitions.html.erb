@@ -14,11 +14,11 @@
   <% if object.has_link? %>
     <%= link_to "View these #{object_display_name(object.subtype)} on #{ URI.parse(object.display_link[:value]).host}", object.display_link[:value] %>
   <% end %>
-  <hr/>
 </div>
 
 <% unless object.content.blank? %>
   <div class="reading-width external-html">
+    <hr/>
     <%= raw format_html(object.petition_text[:value], false) %>
   </div>
 <% end %>

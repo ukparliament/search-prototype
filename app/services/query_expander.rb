@@ -196,7 +196,7 @@ class QueryExpander
     # For quoted phrases, the user expectation is that the phrase is passed to Solr as-is
     # However, if the complete phrase is matched by SES, we search for that instead
 
-    search_term = value.partition(":").last.delete_prefix('"').delete_suffix('"')
+    search_term = value.partition(":").last.delete_prefix('"').delete_prefix("'").delete_suffix('"').delete_suffix("'")
     field_name = value.partition(":").first
 
     expanded_fields = field_expander.new(field_name).expand_fields
