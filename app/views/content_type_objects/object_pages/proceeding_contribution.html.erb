@@ -15,8 +15,8 @@
 </div>
 
 <% unless object.content.blank? %>
-  <hr/>
   <div class="reading-width external-html">
+    <hr/>
     <%= raw format_html(object.contribution_text[:value], false) %>
   </div>
 <% end %>
