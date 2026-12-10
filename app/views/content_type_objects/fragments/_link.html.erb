@@ -1,4 +1,4 @@
 <% if object.has_link? %>
-  <%= link_to "View this #{object_display_name(object.type)} on #{ URI.parse(object.display_link[:value]).host}", object.display_link[:value] %>
+  <%= link_to "View this #{object_display_name(object.type).downcase} on #{ URI.parse(object.display_link[:value]).host}", object.display_link[:value] %>
 <% end %>
 

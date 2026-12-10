@@ -12,7 +12,7 @@
     <%= format_object_title(object.object_title, @ses_data) %>
   </h1>
   <% if object.has_link? %>
-    <%= link_to "View these #{object_display_name(object.subtype)} on #{ URI.parse(object.display_link[:value]).host}", object.display_link[:value] %>
+    <%= link_to "View these #{object_display_name(object.subtype).downcase} on #{ URI.parse(object.display_link[:value]).host}", object.display_link[:value] %>
   <% end %>
 </div>
 
