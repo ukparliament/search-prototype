@@ -37,6 +37,12 @@ class Edm < ContentTypeObject
     ]
   end
 
+  ##
+  # A method to fetch the relevant content for the search result partial
+  def search_result_content
+    get_first_from('motionText_t')
+  end
+
   def amendments
     # Title is the title of the motion itself, with 'Amendment N' on the front
     # Reference is taken from identifier_t, after removing the first item

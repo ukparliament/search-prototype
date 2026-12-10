@@ -6,13 +6,16 @@
 <% end %>
 
 <%= render object.prelim_template, object: object %>
-<h1 class="reading-width">
+<div class="reading-width">
   <hr/>
-  <%= format_object_title(object.object_title, @ses_data) %>
-</h1>
+  <h1>
+    <%= format_object_title(object.object_title, @ses_data) %>
+  </h1>
+</div>
 
 <% unless object.abstract_text.blank? %>
   <div class="reading-width external-html">
+    <hr/>
     <%= raw format_html(object.abstract_text[:value], false) %>
   </div>
 <% end %>

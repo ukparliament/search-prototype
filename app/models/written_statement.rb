@@ -31,6 +31,10 @@ class WrittenStatement < ContentTypeObject
     get_all_from('attachmentTitle_t')
   end
 
+  def search_result_content
+    get_first_as_html_from('statementText_t')
+  end
+
   def procedure
     # wrapped in an array to allow use of the same partial as get_all_from used on other items
     # [nil].blank? == false so use compact to produce [].blank? instead

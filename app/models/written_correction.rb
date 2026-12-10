@@ -38,6 +38,10 @@ class WrittenCorrection < ContentTypeObject
     ]
   end
 
+  def search_result_content
+    get_first_from('correctionText_t')
+  end
+
   def correction_text
     get_first_from('correctionText_t')
   end

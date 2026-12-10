@@ -29,6 +29,10 @@ class ResearchBriefing < ContentTypeObject
     ]
   end
 
+  def search_result_content
+    get_first_as_html_from('description_t')
+  end
+
   def html_summary
     get_first_as_html_from('htmlsummary_t')
   end

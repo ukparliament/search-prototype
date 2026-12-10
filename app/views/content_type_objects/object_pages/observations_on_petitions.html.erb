@@ -6,13 +6,19 @@
 <% end %>
 
 <%= render object.prelim_template, object: object %>
-<h1 class="reading-width">
+<div class="reading-width">
   <hr/>
-  <%= format_object_title(object.object_title, @ses_data) %>
-</h1>
+  <h1>
+    <%= format_object_title(object.object_title, @ses_data) %>
+  </h1>
+  <% if object.has_link? %>
+    <%= link_to "View these #{object_display_name(object.subtype).downcase} on #{ URI.parse(object.display_link[:value]).host}", object.display_link[:value] %>
+  <% end %>
+</div>
 
 <% unless object.content.blank? %>
   <div class="reading-width external-html">
+    <hr/>
     <%= raw format_html(object.petition_text[:value], false) %>
   </div>
 <% end %>
@@ -32,14 +38,6 @@
     <%= render 'content_type_objects/fragments/legislation', legislation: object.legislation %>
     <%= render 'content_type_objects/fragments/library_location', commons: object.commons_library_location, lords: object.lords_library_location %>
     <%= render 'content_type_objects/fragments/contains_statistics', contains_statistics: object.contains_statistics %>
-    <% if object.has_link? %>
-      <dt>
-        Link
-      </dt>
-      <dd>
-        <%= link_to "View these #{object_display_name(object.subtype)} on #{ URI.parse(object.display_link[:value]).host}", object.display_link[:value] %>
-      </dd>
-    <% end %>
   </dl>
 </section>
 

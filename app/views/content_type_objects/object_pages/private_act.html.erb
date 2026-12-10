@@ -7,10 +7,13 @@
 <% end %>
 
 <%= render object.prelim_template, object: object %>
-<h1 class="reading-width">
+<div class="reading-width">
   <hr/>
-  <%= format_object_title(object.object_title, @ses_data) %>
-</h1>
+  <h1>
+    <%= format_object_title(object.object_title, @ses_data) %>
+  </h1>
+  <%= render 'content_type_objects/fragments/link', object: object %>
+</div>
 
 <section class="reading-width">
   <hr/>
@@ -24,7 +27,6 @@
     <%= render 'content_type_objects/fragments/legislation', legislation: object.legislation %>
     <%= render 'content_type_objects/fragments/contains_statistics', contains_statistics: object.contains_statistics %>
     <%= render 'content_type_objects/fragments/isbn', isbn: object.isbn %>
-    <%= render 'content_type_objects/fragments/link', object: object %>
   </dl>
 </section>
 

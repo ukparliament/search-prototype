@@ -31,6 +31,10 @@ class DepositedPaper < Paper
     ]
   end
 
+  def search_result_content
+    get_as_html_from('abstract_t')
+  end
+
   def deposited_date
     get_first_as_date_from('dateReceived_dt')
   end

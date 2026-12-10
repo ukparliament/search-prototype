@@ -28,6 +28,10 @@ class TransportAndWorksActOrderApplication < ContentTypeObject
     ]
   end
 
+  def search_result_content
+    get_as_html_from('abstract_t')
+  end
+
   def depositing_agent
     fallback(get_first_from('agent_ses'), get_first_from('agent_t'))
   end

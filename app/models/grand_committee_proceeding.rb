@@ -11,4 +11,8 @@ class GrandCommitteeProceeding < ParliamentaryProceeding
     corporateAuthor_t
     ]
   end
+
+  def search_result_content
+    get_as_html_from('abstract_t')
+  end
 end

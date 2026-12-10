@@ -47,6 +47,10 @@ class OralQuestion < Question
     ]
   end
 
+  def search_result_content
+    get_first_as_html_from('questionText_t')
+  end
+
   def object_name
     subtype_or_type
   end

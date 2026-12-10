@@ -16,6 +16,10 @@ class Petition < ContentTypeObject
     get_all_from('leadMember_ses')
   end
 
+  def search_result_content
+    abstract_text.blank? ? petition_text : abstract_text
+  end
+
   def petition_text
     get_first_as_html_from('petitionText_t')
   end

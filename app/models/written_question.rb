@@ -12,6 +12,10 @@ class WrittenQuestion < Question
     'search/results/written_question'
   end
 
+  def search_result_content
+    get_first_as_html_from('questionText_t')
+  end
+
   def self.search_result_solr_fields
     # fields requested in Solr search for search results page
     super << %w[

@@ -166,8 +166,8 @@ RSpec.describe 'QueryExpander' do
         # field expander instance receives call to expand_fields
         expect(field_expander_test_instance).to receive(:expand_fields).and_return(expanded_fields)
 
-        # SES query class is initialised with the search term (only)
-        expect(ses_test_class).to receive(:new).with(term: "'housing crisis'", exact_match: true, include_topics: false)
+        # SES query class is initialised with the search term (only); quotes are stripped out
+        expect(ses_test_class).to receive(:new).with(term: "housing crisis", exact_match: true, include_topics: false)
 
         # SES query instance receives call for data
         expect(ses_test_instance).to receive(:data).and_return(ses_response)
@@ -175,7 +175,7 @@ RSpec.describe 'QueryExpander' do
         # the term expander is initialised with the result of the field expansion & ses data, as well as the search
         # term
         # with quoted phrases we request an exact match
-        expect(term_expander_test_class).to receive(:new).with(expanded_fields: expanded_fields, ses_data: ses_response, search_term: "'housing crisis'", exact_match: true)
+        expect(term_expander_test_class).to receive(:new).with(expanded_fields: expanded_fields, ses_data: ses_response, search_term: "housing crisis", exact_match: true)
 
         # term expander receives call to expand terms
         expect(term_expander_test_instance).to receive(:expand_terms).and_return('processed tokens')
